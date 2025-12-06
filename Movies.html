@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Movie Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #141414;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: black;
+        }
+
+        header .netflix-logo img {
+            height: 40px;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            cursor: pointer;
+        }
+
+        .movie-banner {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .movie-banner video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+        }
+
+        .movie-info h1 {
+            font-size: 3rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .play-button, .info-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .play-button {
+            background-color: white;
+            color: black;
+        }
+
+        .info-button {
+            background-color: grey;
+            color: white;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: black;
+        }
+
+        footer .recommendations h2 {
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .recommendations .movie-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .recommendations .movie-row .movie-poster {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, z-index 0.3s ease;
+        }
+
+        .recommendations .movie-row img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .recommendations .movie-row .movie-poster:hover {
+            transform: scale(1.5);
+            z-index: 10;
+            margin-left: 100px;
+        }
+
+        .recommendations .movie-row .movie-details {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 10px;
+        }
+
+        .recommendations .movie-row .movie-poster:hover .movie-details {
+            display: flex;
+        }
+
+        .recommendations .movie-row .movie-details .info {
+            text-align: center;
+        }
+
+        .recommendations .movie-row .movie-details .info h2 {
+            margin: 10px 0 0;
+            font-size: 1.5rem;
+        }
+
+        .recommendations .movie-row .movie-details .info p {
+            margin: 5px 0;
+        }
+
+        .recommendations .movie-row .movie-details .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .recommendations .movie-row .movie-details .actions button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .recommendations .movie-row .movie-details .actions .play {
+            background-color: white;
+            color: black;
+        }
+
+        .recommendations .movie-row .movie-details .actions .more-info {
+            background-color: grey;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="netflix-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo">
+        </div>
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li>TV Shows</li>
+                <li>Movies</li>
+                <li>New & Popular</li>
+                <li>My List</li>
+                <li>Browse by Languages</li>
+            </ul>
+        </nav>
+    </header>
+    <div class="movie-banner">
+        <video id="main-video" autoplay muted loop>
+            <source src="uncharted.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="movie-info">
+            <h1>UNCHARTED</h1>
+            <div class="buttons">
+                <button class="play-button">Play</button>
+                <button class="info-button">More Info</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="recommendations">
+            <h2>Because you watched Obliterated</h2>
+            <div class="movie-row">
+                <div class="movie-poster" data-video="devara.mkv">
+                    <img src="furies.jpg" alt="devara">
+                    <div class="movie-details">
+                        <div class="info">
+                            <h2>Devara</h2>
+                            <p>Explosive | Action | Dysfunctional Family</p>
+                        </div>
+                        <div class="actions">
+                            <button class="play">Play</button>
+                            <button class="more-info">More Info</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="movie-poster" data-video="bandidious.mp4">
+                    <img src="bandidious.jpg" alt="Bandidious">
+                    <div class="movie-details">
+                        <div class="info">
+                            <h2>Bandidious</h2>
+                            <p>90% Match</p>
+                            <p>5 Episodes | HD</p>
+                            <p>Drama | Crime | Mystery</p>
+                        </div>
+                        <div class="actions">
+                            <button class="play">Play</button>
+                            <button class="more-info">More Info</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more movie posters similarly -->
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var playButtons = document.querySelectorAll(".play");
+
+            playButtons.forEach(function(button) {
+                button.addEventListener("click", function() {
+                    var poster = button.closest(".movie-poster");
+                    var videoSrc = poster.getAttribute("data-video");
+
+                    window.open("video_player.html?video=" + encodeURIComponent(videoSrc), "_blank");
+                });
+            });
+        });
+    </script>
+</body>
+</html>
